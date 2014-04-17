@@ -51,13 +51,13 @@ define('PROXY_DYNAMIC_PUBLISHER', 'dynamic_publisher');
 define('PROXY_BYPASS_COOKIES', 'SS_LOGGED_IN,bypassStaticCache');
 ```
 
-###Cache configuration
+### Cache configuration
 
 In your configuration file, you can define three main elements
 
 **SimpleCache::$cache_configs**
 
-The list of individual cache objects, each can be stored differently, with different default expiries. An example is
+The list of individual cache objects, each can be stored differently, with different default expiries. An example is given below - of primary interest is the declaration for 'publisher' and 'dynamic_publisher' caches, as these must match the PROXY_PUBLISHER and PROXY_DYNAMIC_PUBLISHER elements defined in cache-config.php
 
 ```
 SimpleCache::$cache_configs = array(
@@ -99,6 +99,30 @@ SimpleCache::$cache_configs = array(
 	),
 );
 ```
+
+To retrieve any of the configured cache objects from code, you can then call
+
+`$cache = SimpleCache::get_cache('publisher');`
+
+Alternatively (and recommended), you can also define the configuration in yml for access via the injector. Note that this configuration must match that defined in the `SimpleCache::$cache_configs` variable; at present the frontend proxy does not make use of the injector for retrieving caches. 
+
+```
+  FragmentCacheStore:
+    class: SimpleFileBasedCacheStore
+    constructor:
+      - silverstripe-cache/fragment_cache
+  # Make sure your PROXY_CONFIG file declares a cache called FragmentCache that
+  # maps to the same location as defined here!
+  FragmentCache:
+    class: SimpleCache
+    constructor:
+      - %$FragmentCacheStore
+    properties:
+      # ten day expiry for cached fragments (ie something else will clear them)
+      expiry: 864000
+```
+
+
 
 **$PROXY_CACHE_HOSTMAP**
 
