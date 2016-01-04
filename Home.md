@@ -70,7 +70,7 @@ SimpleCache::$cache_configs = array(
 			'expiry' => 3600
 		)
 	),
-	'publisher' => array(
+	'PublisherCache' => array(
 		'store_type' => 'SimpleFileBasedCacheStore',
 		'store_options' => array(
 			'publisher_cache',
@@ -79,7 +79,7 @@ SimpleCache::$cache_configs = array(
 			'expiry' => 8640000	
 		)
 	),
-	'dynamic_publisher' => array(
+	'DynamicPublisherCache' => array(
 		'store_type' => 'SimpleFileBasedCacheStore',
 		'store_options' => array(
 			'silverstripe-cache/dynamic_publisher',
@@ -145,12 +145,14 @@ assuming the cache is generated on the 'mywebsite.com.au' domain, any request fo
 
 A list of regex mappings for URLs that should be stored if requested
 
+```php
 $PROXY_CACHE_URLS = array(
 	'news/(\d+)/.*?$'	=> array(
 		'default'	=> 7200,
 		'tags'		=> array('news', 1),
 	)
 );
+```
 
 * The top level key is a regular expression applied to the requested URL. If the regex matches, the provided array is used as configuration on how to store the cached page. 
 * 'default' indicates the default expiry time used for any URL that matches
@@ -236,19 +238,4 @@ In your Page class, define a `cacheFragments` method, which returns a list of al
 This is used after publishing a page to regenerate the contents of all cached fragments, to ensure the stored data is as up to date as possible. 
 
 NOTE: The data presented in cached fragments should always strive to be the same regardless the class of user; data for it is only stored when viewing the _Live_ stage, but will take into account the permission if the user generating the cache, so avoid including items in the rendered content that are restricted class. 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
