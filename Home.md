@@ -43,9 +43,9 @@ define('USE_PROXY', true);
 define('PROXY_CONFIG_FILE', 'project/cache-config.php');
 
 // the name of the static publisher cache  - serves pages from the after-publish cache
-define('PROXY_PUBLISHER', 'publisher');    
+define('PROXY_PUBLISHER', 'PublisherCache');    
 // the name of the dynamic publisher cache
-define('PROXY_DYNAMIC_PUBLISHER', 'dynamic_publisher');
+define('PROXY_DYNAMIC_PUBLISHER', 'DynamicPublisherCache');
 
 // a comma separated list of cookies which if present will cause the cache to be bypassed
 define('PROXY_BYPASS_COOKIES', 'SS_LOGGED_IN,bypassStaticCache');
@@ -238,4 +238,19 @@ In your Page class, define a `cacheFragments` method, which returns a list of al
 This is used after publishing a page to regenerate the contents of all cached fragments, to ensure the stored data is as up to date as possible. 
 
 NOTE: The data presented in cached fragments should always strive to be the same regardless the class of user; data for it is only stored when viewing the _Live_ stage, but will take into account the permission if the user generating the cache, so avoid including items in the rendered content that are restricted class. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
