@@ -102,7 +102,7 @@ SimpleCache::$cache_configs = array(
 
 To retrieve any of the configured cache objects from code, you can then call
 
-`$cache = SimpleCache::get_cache('publisher');`
+`$cache = SimpleCache::get_cache('PublisherCache');`
 
 Alternatively (and recommended), you can also define the configuration in yml for access via the injector. Note that this configuration must match that defined in the `SimpleCache::$cache_configs` variable; at present the frontend proxy does not make use of the injector for retrieving caches. 
 
@@ -238,7 +238,6 @@ In your Page class, define a `cacheFragments` method, which returns a list of al
 This is used after publishing a page to regenerate the contents of all cached fragments, to ensure the stored data is as up to date as possible. 
 
 NOTE: The data presented in cached fragments should always strive to be the same regardless the class of user; data for it is only stored when viewing the _Live_ stage, but will take into account the permission if the user generating the cache, so avoid including items in the rendered content that are restricted class. 
-
 
 
 
