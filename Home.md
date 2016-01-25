@@ -49,6 +49,9 @@ define('PROXY_DYNAMIC_PUBLISHER', 'DynamicPublisherCache');
 
 // a comma separated list of cookies which if present will cause the cache to be bypassed
 define('PROXY_BYPASS_COOKIES', 'SS_LOGGED_IN,bypassStaticCache');
+
+// allow URLs containing GET variables to be cached
+define('CACHE_ALLOW_GET_VARS', true);
 ```
 
 ### Cache configuration
@@ -238,7 +241,6 @@ In your Page class, define a `cacheFragments` method, which returns a list of al
 This is used after publishing a page to regenerate the contents of all cached fragments, to ensure the stored data is as up to date as possible. 
 
 NOTE: The data presented in cached fragments should always strive to be the same regardless the class of user; data for it is only stored when viewing the _Live_ stage, but will take into account the permission if the user generating the cache, so avoid including items in the rendered content that are restricted class. 
-
 
 
 
