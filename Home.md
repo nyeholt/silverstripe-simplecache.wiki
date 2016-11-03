@@ -125,6 +125,36 @@ Alternatively (and recommended), you can also define the configuration in yml fo
       expiry: 864000
 ```
 
+**$PROXY_CACHE_URLS**
+
+A list of regex mappings for URLs that should be stored if requested.
+
+```php
+$PROXY_CACHE_URLS = array(
+	'news/(\d+)/.*?$'	=> array(
+		'default'	=> 7200,
+		'tags'		=> array('news', 1),
+	)
+);
+```
+
+**NOTE - at bare minimum use the following**
+
+```
+$PROXY_CACHE_URLS = array(
+    '.*'    => array(
+        'default'   => 900,
+    )
+);
+
+```
+
+
+* The top level key is a regular expression applied to the requested URL. If the regex matches, the provided array is used as configuration on how to store the cached page. 
+* 'default' indicates the default expiry time used for any URL that matches
+* 'tags' key is an array of tags that are added to the cache for this key. Tags can be used from code to clear specific cache data. 
+
+For example, a request to /news/2014/mystory would have a tag of '2014' applied to the cached entry, as would /news/2014/otherstory. From within your code, a call to `$cache->deleteByTag('2014')` would cause all those cache entries to be deleted. This is particularly useful for clearing the cache for dynamically generated pages. 
 
 
 **$PROXY_CACHE_HOSTMAP**
@@ -144,24 +174,6 @@ assuming the cache is generated on the 'mywebsite.com.au' domain, any request fo
 
 
 
-**$PROXY_CACHE_URLS**
-
-A list of regex mappings for URLs that should be stored if requested
-
-```php
-$PROXY_CACHE_URLS = array(
-	'news/(\d+)/.*?$'	=> array(
-		'default'	=> 7200,
-		'tags'		=> array('news', 1),
-	)
-);
-```
-
-* The top level key is a regular expression applied to the requested URL. If the regex matches, the provided array is used as configuration on how to store the cached page. 
-* 'default' indicates the default expiry time used for any URL that matches
-* 'tags' key is an array of tags that are added to the cache for this key. Tags can be used from code to clear specific cache data. 
-
-For example, a request to /news/2014/mystory would have a tag of '2014' applied to the cached entry, as would /news/2014/otherstory. From within your code, a call to `$cache->deleteByTag('2014')` would cause all those cache entries to be deleted. This is particularly useful for clearing the cache for dynamically generated pages. 
 
 ### Opt-in versus Opt-out caching
 
